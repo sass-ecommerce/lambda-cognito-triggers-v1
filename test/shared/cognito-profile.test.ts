@@ -1,4 +1,4 @@
-import { isNativeUsername, resolveName, toCognitoProfile } from '../../src/shared/cognito-profile';
+import { resolveName, toCognitoProfile } from '../../src/shared/cognito-profile';
 
 it('usa given_name y family_name cuando vienen', () => {
   expect(resolveName({ given_name: ' Ana ', family_name: 'Pérez', name: 'Otra Cosa' })).toEqual({
@@ -26,10 +26,4 @@ it('sin sub o sin email no hay perfil', () => {
     firstName: 'Ana',
     lastName: null,
   });
-});
-
-it('username nativo = email, sin importar mayúsculas', () => {
-  expect(isNativeUsername('Ana@Example.com', 'ana@example.com')).toBe(true);
-  expect(isNativeUsername('Google_123', 'ana@example.com')).toBe(false);
-  expect(isNativeUsername(undefined, 'ana@example.com')).toBe(false);
 });

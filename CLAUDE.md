@@ -42,6 +42,7 @@ src/
   - Después, `custom:id` en Cognito con el `userName` del evento.
 - **Nombres**: `given_name`/`family_name`; si no vienen, `name` partido en la primera palabra y el resto.
 - El user pool llega en cada evento (`event.userPoolId`): no hay variable de entorno para él.
+- **Nativa o federada** (pre-signup): el pool usa el email como atributo de username, así que el `Username` de una cuenta nativa es su sub, no el email. Se decide por `UserStatus` (`EXTERNAL_PROVIDER` = Google).
 - Los logs no imprimen el evento (trae el email): solo `userName` y el resultado.
 
 ## Comandos

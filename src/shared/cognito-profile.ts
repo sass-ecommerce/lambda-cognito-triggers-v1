@@ -32,7 +32,3 @@ export const toCognitoProfile = (
   }
   return { sub, email, ...resolveName(attrs) };
 };
-
-/** Los usuarios nativos tienen como username su email; los de Google, "Google_<id>". */
-export const isNativeUsername = (username: string | undefined, email: string): boolean =>
-  username?.toLowerCase() === email.toLowerCase();
