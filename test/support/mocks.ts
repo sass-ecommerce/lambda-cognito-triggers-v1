@@ -36,7 +36,7 @@ export const repositoryModule = () => ({
 
 export const identityModule = () => ({
   identityProvider: {
-    findUsernamesByEmail: jest.fn(),
+    findAccountsByEmail: jest.fn(),
     linkProviderToUser: jest.fn(),
     setUserId: jest.fn(),
   },

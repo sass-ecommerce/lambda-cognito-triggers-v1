@@ -1,6 +1,5 @@
 import type { PreSignUpTriggerEvent } from 'aws-lambda';
 import { identityProvider } from '../../data/cognito.users';
-import { isNativeUsername } from '../../shared/cognito-profile';
 
 /**
  * Pre Sign-up.
@@ -17,11 +16,11 @@ export const handler = async (event: PreSignUpTriggerEvent): Promise<PreSignUpTr
   }
 
   if (event.triggerSource === 'PreSignUp_ExternalProvider') {
-    const usernames = await identityProvider.findUsernamesByEmail(event.userPoolId, email);
-    const nativeUsername = usernames.find((username) => isNativeUsername(username, email));
+    const accounts = await identityProvider.findAccountsByEmail(event.userPoolId, email);
+    const native = accounts.find((account) => !account.federated);
 
-    if (nativeUsername) {
-      await identityProvider.linkProviderToUser(event.userPoolId, nativeUsername, event.userName);
+    if (native) {
+      await identityProvider.linkProviderToUser(event.userPoolId, native.username, event.userName);
       console.log(`[pre-signup] linked ${event.userName} to the existing native account`);
     }
 
@@ -31,8 +30,8 @@ export const handler = async (event: PreSignUpTriggerEvent): Promise<PreSignUpTr
   }
 
   if (event.triggerSource === 'PreSignUp_SignUp') {
-    const usernames = await identityProvider.findUsernamesByEmail(event.userPoolId, email);
-    if (usernames.some((username) => !isNativeUsername(username, email))) {
+    const accounts = await identityProvider.findAccountsByEmail(event.userPoolId, email);
+    if (accounts.some((account) => account.federated)) {
       throw new Error(
         'An account with this email already exists via social sign-in. Please sign in with Google instead.',
       );
